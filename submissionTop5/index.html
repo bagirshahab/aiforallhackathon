@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hackathon — Top 5 Submission</title>
+    <link rel="stylesheet" href="../submit-project.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .field-hint { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: var(--true-text-muted); }
+        .field-error { display: block; margin-top: 0.4rem; font-size: 0.8rem; color: #F87171; min-height: 1em; }
+        .form-group input.invalid { border-color: #F87171; }
+        .optional-tag { font-weight: 500; color: var(--true-text-muted); }
+        .choice-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .form-group .choice { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 500; font-size: 0.9rem; cursor: pointer; }
+        .form-group .choice input { accent-color: var(--true-red); width: 18px; height: 18px; margin: 0; }
+        .choice-group.invalid .choice-row { outline: 1px solid #F87171; outline-offset: 4px; border-radius: 6px; }
+        .resubmit-note { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--true-text-muted); text-align: center; }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="logo-text">AI FOR ALL HACKATHON</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Top 5</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="page-hero">
+        <div class="container hero-content">
+            <div class="eyebrow">AI FOR ALL HACKATHON 2026 &bull; TOP 5</div>
+            <h1>ส่งผลงานรอบ Top 5 / Top 5 Submission</h1>
+            <p class="subheadline">
+                กรอกข้อมูลทีม พร้อมลิงก์เว็บไซต์และลิงก์ repository ของโปรเจกต์<br>
+                Fill in your team details with your project's website link and repository link.
+            </p>
+        </div>
+    </header>
+
+    <section id="form-proyek" class="section-light">
+        <div class="container">
+            <div class="form-card card">
+                <form id="top5-form" novalidate>
+
+                    <div class="rules-box" style="margin-bottom:1.5rem;padding:1rem 1.25rem;border:1px solid var(--true-red);border-radius:8px;font-size:0.88rem;line-height:1.6;">
+                        <strong>ข้อกำหนดการส่งผลงาน / Submission Requirements</strong>
+                        <ol style="margin:0.5rem 0 0;padding-left:1.25rem;">
+                            <li>Microsite ต้องเปิดให้เข้าถึงได้สาธารณะและใช้งานได้จนกว่าการประกาศผลจะเสร็จสิ้น<br>The microsite must be publicly accessible and stay live until the results are announced.</li>
+                            <li>Microsite ต้องประกอบด้วยการนำเสนอ (presentation) และแอปพลิเคชันเดโมที่ใช้งานได้จริง (live demo) รองรับ 2 ภาษา คือ อังกฤษและไทย และทีมต้องนำเสนอด้วย microsite เดียวกับที่ส่ง<br>The microsite must consist of a presentation and a live demo application, be available in English and Thai, and teams must present using the same microsite they submitted.</li>
+                            <li>ซอร์สโค้ดต้องอยู่ใน <b>AWS CodeCommit</b> เท่านั้น ไม่เปิดเป็นสาธารณะ เพื่อให้ผู้จัดตรวจสอบเวลา commit ได้ ห้ามใช้ GitHub, GitLab หรือ Bitbucket<br>Source code must be in <b>AWS CodeCommit</b> only, kept private, so the organizers can verify commit times. GitHub, GitLab and Bitbucket are not accepted.</li>
+                            <li>ให้สิทธิ์อ่าน (read-only) แก่ผู้จัดงานตามที่ได้รับแจ้ง และห้าม commit หลังเวลาปิดรับผลงาน<br>Grant the organizers read-only access as instructed, and do not commit after the submission deadline.</li>
+                        </ol>
+                    </div>
+                    <div class="form-group">
+                        <label for="team_name">ชื่อทีม / Team Name</label>
+                        <input type="text" id="team_name" name="team_name" maxlength="150" placeholder="กรอกชื่อทีม / Enter team name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">อีเมลติดต่อ (หัวหน้าทีม) / Contact Email (Team Leader)</label>
+                        <div class="email-verify-row">
+                            <input type="email" id="email" name="email" placeholder="teamleader@example.com" required>
+                            <button type="button" id="verify-email-btn" class="btn-verify">
+                                ยืนยันอีเมล / Verify
+                            </button>
+                        </div>
+                        <span id="email-verify-status" class="verify-status" aria-live="polite"></span>
+
+                        <div id="otp-block" class="otp-block" hidden>
+                            <label for="otp_code">กรอกรหัส OTP 6 หลักจากอีเมลของคุณ / Enter the 6-digit OTP from your email</label>
+                            <div class="otp-input-row">
+                                <input type="text" id="otp_code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="______">
+                                <button type="button" id="confirm-otp-btn" class="btn-verify">
+                                    ตรวจสอบรหัส / Confirm
+                                </button>
+                            </div>
+                            <span id="otp-status" class="verify-status" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>สมาชิกในทีม (สูงสุด 5 คน) / Team Members (max 5)</label>
+                        <div class="members-inputs">
+                            <input type="text" name="member_1" maxlength="100" placeholder="สมาชิกคนที่ 1 (หัวหน้าทีม) / Member 1 (Leader)" required>
+                            <input type="text" name="member_2" maxlength="100" placeholder="สมาชิกคนที่ 2 / Member 2">
+                            <input type="text" name="member_3" maxlength="100" placeholder="สมาชิกคนที่ 3 / Member 3">
+                            <input type="text" name="member_4" maxlength="100" placeholder="สมาชิกคนที่ 4 / Member 4">
+                            <input type="text" name="member_5" maxlength="100" placeholder="สมาชิกคนที่ 5 / Member 5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project_title">ชื่อโปรเจกต์ / Project Title</label>
+                        <input type="text" id="project_title" name="project_title" maxlength="200" placeholder="กรอกชื่อโปรเจกต์ / Enter project title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website_url">ลิงก์เว็บไซต์ของโปรเจกต์ / Project Website Link</label>
+                        <input type="text" id="website_url" name="website_url" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://myproject.example.com" required>
+                        <span class="field-hint">ลิงก์ microsite ที่เปิดใช้งานได้จริง เริ่มด้วย https:// / A live microsite link starting with https://</span>
+                        <span class="field-error" id="website_url-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="repo_url">ลิงก์ AWS CodeCommit Repository / AWS CodeCommit Repository Link</label>
+                        <input type="text" id="repo_url" name="repo_url" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://git-codecommit.ap-southeast-1.amazonaws.com/v1/repos/my-repo" required>
+                        <span class="field-hint">ต้องเป็น repository ส่วนตัวบน AWS CodeCommit เท่านั้น ห้ามใช้ GitHub/GitLab/Bitbucket / Private AWS CodeCommit repository only. GitHub/GitLab/Bitbucket are not accepted.</span>
+                        <span class="field-error" id="repo_url-error" role="alert"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="notes">หมายเหตุ / Notes <span class="optional-tag">(ไม่บังคับ / Optional)</span></label>
+                        <textarea id="notes" name="notes" rows="4" maxlength="2000" autocomplete="off" placeholder="เช่น บัญชีทดสอบสำหรับเข้าสู่ระบบ หรือข้อมูลอื่นที่ผู้ตรวจควรทราบ / e.g. a test login, or anything else reviewers should know"></textarea>
+                        <span class="field-hint">ไม่บังคับ ใช้ใส่ข้อมูลเพิ่มเติม เช่น บัญชีทดสอบ (username / password) ถ้าเว็บไซต์หรือโปรเจกต์ต้องล็อกอิน ห้ามใช้รหัสผ่านจริงของคุณ / Optional. Add anything reviewers should know, such as a test account (username / password) if your website or project needs a login. Never use your real passwords.</span>
+                    </div>
+                    <div class="form-group choice-group" id="bedrock-group">
+                        <label>ใช้ Amazon Bedrock หรือไม่ / Amazon Bedrock used</label>
+                        <div class="choice-row">
+                            <label class="choice"><input type="radio" name="bedrock_used" value="yes"> ใช่ / Yes</label>
+                            <label class="choice"><input type="radio" name="bedrock_used" value="no"> ไม่ใช่ / No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group choice-group" id="agentcore-group">
+                        <label>ใช้ AgentCore หรือไม่ / AgentCore used</label>
+                        <div class="choice-row">
+                            <label class="choice"><input type="radio" name="agentcore_used" value="yes"> ใช่ / Yes</label>
+                            <label class="choice"><input type="radio" name="agentcore_used" value="no"> ไม่ใช่ / No</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-submit" id="submit-btn" disabled>
+                        <span id="submit-btn-text">ส่งผลงาน / Submit</span>
+                    </button>
+                    <p id="submit-hint" class="submit-hint">
+                        กรุณายืนยันอีเมลก่อนส่งผลงาน / Please verify your email before submitting.
+                    </p>
+                    <p class="resubmit-note">
+                        ส่งใหม่ได้ด้วยอีเมลเดิม ระบบจะใช้ฉบับล่าสุดเท่านั้น / You can resubmit with the same email. Only the latest submission is used.
+                    </p>
+
+                    <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="success-modal" class="success-modal" hidden>
+        <div class="success-modal-backdrop"></div>
+        <div class="success-modal-card" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+            <div class="success-modal-icon">
+                <svg viewBox="0 0 52 52" width="72" height="72" aria-hidden="true">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none" />
+                    <path class="checkmark-check" fill="none" d="M14 27 l8 8 l16 -18" />
+                </svg>
+            </div>
+            <h2 id="success-modal-title">ส่งผลงานสำเร็จ!<br>Submission Successful!</h2>
+            <p class="success-modal-text">
+                ขอบคุณที่ส่งผลงานรอบ Top 5<br>
+                Thank you for your Top 5 submission.<br>
+                ส่งใหม่ได้ด้วยอีเมลเดิม ระบบจะใช้ฉบับล่าสุด / You can resubmit with the same email; the latest one is used.<br>
+                โปรดตรวจสอบอีเมลของคุณเพื่อยืนยัน / Please check your email for confirmation.
+            </p>
+            <button type="button" id="success-modal-close" class="btn-primary">
+                เยี่ยมเลย / Great!
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <div class="container text-center">
+            <p class="copyright">© 2026 AI For All Hackathon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="submit-top5.js"></script>
+</body>
+
+</html>
