@@ -117,6 +117,12 @@
 
 
                     <div class="form-group">
+                        <label for="video_url">ลิงก์วิดีโอ / Video Link <span class="optional-tag">(ไม่บังคับ / Optional)</span></label>
+                        <input type="text" id="video_url" name="video_url" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://drive.google.com/file/d/...">
+                        <span class="field-hint">วางลิงก์วิดีโอที่อัปโหลดไว้แล้ว เช่น Google Drive (ตั้งค่าการแชร์เป็น "ทุกคนที่มีลิงก์") / Paste the link to your already-uploaded video, e.g. Google Drive (set sharing to "Anyone with the link").</span>
+                        <span class="field-error" id="video_url-error" role="alert"></span>
+                    </div>
+                    <div class="form-group">
                         <label for="notes">หมายเหตุ / Notes <span class="optional-tag">(ไม่บังคับ / Optional)</span></label>
                         <textarea id="notes" name="notes" rows="4" maxlength="2000" autocomplete="off" placeholder="เช่น บัญชีทดสอบสำหรับเข้าสู่ระบบ หรือข้อมูลอื่นที่ผู้ตรวจควรทราบ / e.g. a test login, or anything else reviewers should know"></textarea>
                         <span class="field-hint">ไม่บังคับ ใช้ใส่ข้อมูลเพิ่มเติม เช่น บัญชีทดสอบ (username / password) ถ้าเว็บไซต์หรือโปรเจกต์ต้องล็อกอิน ห้ามใช้รหัสผ่านจริงของคุณ / Optional. Add anything reviewers should know, such as a test account (username / password) if your website or project needs a login. Never use your real passwords.</span>

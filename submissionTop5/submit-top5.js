@@ -35,6 +35,7 @@ const MSG = {
     repo_invalid: "ลิงก์ repository ไม่ถูกต้อง ต้องเป็นลิงก์เต็มที่ขึ้นต้นด้วย https:// / Invalid repository link. It must be a full link starting with https://.",
     repo_not_repo: "ต้องเป็นลิงก์ AWS CodeCommit (private repository) เท่านั้น ไม่รับ GitHub, GitLab หรือ Bitbucket / Only AWS CodeCommit (private repository) links are accepted. GitHub, GitLab and Bitbucket are not allowed.",
     repo_incomplete: "ลิงก์ต้องชี้ไปที่ repository ใน AWS CodeCommit เช่น https://git-codecommit.ap-southeast-1.amazonaws.com/v1/repos/ชื่อ-repo / The link must point to a CodeCommit repository.",
+    video_invalid: "ลิงก์วิดีโอไม่ถูกต้อง ต้องเป็นลิงก์เต็มที่ขึ้นต้นด้วย https:// / Invalid video link. It must be a full link starting with https://.",
 };
 
 // ---- Validasi link (aturan sama persis dengan server) ----
@@ -94,12 +95,24 @@ function validateRepoUrl(raw) {
 }
 
 
+// Link video: URL http(s) dengan domain publik. Platform apa pun diterima (YouTube, Drive, Loom, dll).
+function validateVideoUrl(raw) {
+    const u = parseHttpUrl(raw);
+    if (!u) return { ok: false, reason: "invalid" };
+    if (!isPublicHostname(u.hostname.toLowerCase())) return { ok: false, reason: "invalid" };
+    return { ok: true, value: u.href };
+}
 // Hasil validasi -> pesan error (atau "" kalau valid)
 function websiteError(raw) {
     if (!String(raw || "").trim()) return MSG.web_empty;
     const r = validateWebsiteUrl(raw);
     if (r.ok) return "";
     return r.reason === "is_repo" ? MSG.web_is_repo : MSG.web_invalid;
+}
+// Video: OPSIONAL. Kosong = valid; kalau diisi harus link yang valid.
+function videoError(raw) {
+    if (!String(raw || "").trim()) return "";
+    return validateVideoUrl(raw).ok ? "" : MSG.video_invalid;
 }
 // Repository: WAJIB. Harus diisi dan harus link repo yang benar.
 function repoError(raw) {
@@ -130,6 +143,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const repoInput = document.getElementById("repo_url");
     const websiteErr = document.getElementById("website_url-error");
     const repoErr = document.getElementById("repo_url-error");
+    const videoInput = document.getElementById("video_url");
+    const videoErr = document.getElementById("video_url-error");
     const bedrockGroup = document.getElementById("bedrock-group");
     const agentcoreGroup = document.getElementById("agentcore-group");
 
@@ -145,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     function checkWebsite() { const m = websiteError(websiteInput.value); showFieldError(websiteInput, websiteErr, m); return !m; }
     function checkRepo() { const m = repoError(repoInput.value); showFieldError(repoInput, repoErr, m); return !m; }
+    function checkVideo() { const m = videoError(videoInput.value); showFieldError(videoInput, videoErr, m); return !m; }
 
     // Pilihan Yes/No: true / false, atau null kalau belum dijawab.
     function choiceOf(name) {
@@ -161,8 +177,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     websiteInput.addEventListener("blur", () => { if (websiteInput.value.trim()) checkWebsite(); });
     repoInput.addEventListener("blur", () => { if (repoInput.value.trim()) checkRepo(); });
+    videoInput.addEventListener("blur", () => { if (videoInput.value.trim()) checkVideo(); });
     websiteInput.addEventListener("input", () => { if (websiteInput.classList.contains("invalid")) checkWebsite(); });
     repoInput.addEventListener("input", () => { if (repoInput.classList.contains("invalid")) checkRepo(); });
+    videoInput.addEventListener("input", () => { if (videoInput.classList.contains("invalid")) checkVideo(); });
     form.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener("change", () => {
         if (choiceOf("bedrock_used") !== null) bedrockGroup.classList.remove("invalid");
         if (choiceOf("agentcore_used") !== null) agentcoreGroup.classList.remove("invalid");
@@ -302,9 +320,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // Kalau ada yang salah, form tidak dikirim.
         const webOk = checkWebsite();
         const repoOk = checkRepo();
-        if (!webOk || !repoOk) {
+        const videoOk = checkVideo();
+        if (!webOk || !repoOk || !videoOk) {
             showMessage(MSG.err_links, "error");
-            (!webOk ? websiteInput : repoInput).focus();
+            (!webOk ? websiteInput : !repoOk ? repoInput : videoInput).focus();
             return;
         }
 
@@ -315,6 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
             members,
             website_url: websiteInput.value.trim(),
             repo_url: repoInput.value.trim(),
+            video_url: videoInput.value.trim(), // boleh kosong
             notes: document.getElementById("notes").value.trim(), // opsional
             bedrock_used: choiceOf("bedrock_used"),
             agentcore_used: choiceOf("agentcore_used"),
@@ -341,6 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
             form.reset();
             showFieldError(websiteInput, websiteErr, "");
             showFieldError(repoInput, repoErr, "");
+            showFieldError(videoInput, videoErr, "");
             bedrockGroup.classList.remove("invalid");
             agentcoreGroup.classList.remove("invalid");
             resetVerification();
