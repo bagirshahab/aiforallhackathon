@@ -65,7 +65,7 @@ function validateWebsiteUrl(raw) {
     if (!u) return { ok: false, reason: "invalid" };
     const host = u.hostname.toLowerCase();
     if (!isPublicHostname(host)) return { ok: false, reason: "invalid" };
-    if (REPO_HOSTS.includes(host.replace(/^www\./, ""))) return { ok: false, reason: "is_repo" };
+    if (REPO_HOSTS.includes(host.replace(/^www\./, "")) || /^git-codecommit(-fips)?\./.test(host) || (/\.console\.aws\.amazon\.com$/.test(host) && /^\/codesuite\/codecommit(\/|$)/.test(u.pathname))) return { ok: false, reason: "is_repo" };
     return { ok: true, value: u.href };
 }
 
