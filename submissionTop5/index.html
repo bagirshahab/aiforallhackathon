@@ -58,6 +58,23 @@
                             <li>ให้สิทธิ์อ่าน (read-only) แก่ผู้จัดงานตามที่ได้รับแจ้ง และห้าม commit หลังเวลาปิดรับผลงาน<br>Grant the organizers read-only access as instructed, and do not commit after the submission deadline.</li>
                         </ol>
                     </div>
+                    <div class="guide-box" style="margin-bottom:1.5rem;padding:1rem 1.25rem;border:1px solid var(--true-border);border-radius:8px;font-size:0.88rem;line-height:1.6;">
+                        <strong>How to fill in this form</strong>
+                        <ol style="margin:0.5rem 0 0;padding-left:1.25rem;">
+                            <li><b>Team name and project title:</b> enter them exactly as you want them to appear.</li>
+                            <li><b>Email:</b> use the team leader's email. Click Verify, then enter the 6-digit OTP sent to that inbox. You cannot submit until the email is verified.</li>
+                            <li><b>Team members:</b> list up to 5 names, with the team leader first.</li>
+                            <li><b>Website link:</b> the public link to your live microsite (must start with https://). Do not paste a repository link here.</li>
+                            <li><b>Repository link:</b> your AWS CodeCommit repository link, in one of two formats:<br>
+                                <code>https://git-codecommit.&lt;region&gt;.amazonaws.com/v1/repos/&lt;repo-name&gt;</code><br>
+                                <code>https://&lt;region&gt;.console.aws.amazon.com/codesuite/codecommit/repositories/&lt;repo-name&gt;</code><br>
+                                GitHub, GitLab and Bitbucket links are not accepted.</li>
+                            <li><b>Video link (optional):</b> upload your video to Google Drive first, set sharing to "Anyone with the link" (Viewer), then copy that link and paste it into the Video Link field. Do not paste the video file itself.</li>
+                            <li><b>Notes (optional):</b> add anything reviewers should know, such as a test account if your project needs a login. Use a test account only, never your real password.</li>
+                            <li><b>Amazon Bedrock and AgentCore:</b> answer Yes or No for both.</li>
+                            <li><b>Resubmitting:</b> you can submit again with the same email. Only the latest submission is used.</li>
+                        </ol>
+                    </div>
                     <div class="form-group">
                         <label for="team_name">ชื่อทีม / Team Name</label>
                         <input type="text" id="team_name" name="team_name" maxlength="150" placeholder="กรอกชื่อทีม / Enter team name" required>
