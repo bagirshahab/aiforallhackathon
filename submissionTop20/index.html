@@ -58,6 +58,23 @@
                             <li>ให้สิทธิ์อ่าน (read-only) แก่ผู้จัดงานตามที่ได้รับแจ้ง และห้าม commit หลังเวลาปิดรับผลงาน<br>Grant the organizers read-only access as instructed, and do not commit after the submission deadline.</li>
                         </ol>
                     </div>
+                    <div class="guide-box" style="margin-bottom:1.5rem;padding:1rem 1.25rem;border:1px solid var(--true-border);border-radius:8px;font-size:0.88rem;line-height:1.6;">
+                        <strong>How to fill in this form</strong>
+                        <ol style="margin:0.5rem 0 0;padding-left:1.25rem;">
+                            <li><b>Team name and project title:</b> enter them exactly as you want them to appear.</li>
+                            <li><b>Email:</b> use the team leader's email. Click Verify, then enter the 6-digit OTP sent to that inbox. You cannot submit until the email is verified.</li>
+                            <li><b>Team members:</b> list up to 5 names, with the team leader first.</li>
+                            <li><b>Website link:</b> the public link to your live microsite (must start with https://). Do not paste a repository link here.</li>
+                            <li><b>Repository link:</b> your AWS CodeCommit repository link, in one of two formats:<br>
+                                <code>https://git-codecommit.&lt;region&gt;.amazonaws.com/v1/repos/&lt;repo-name&gt;</code><br>
+                                <code>https://&lt;region&gt;.console.aws.amazon.com/codesuite/codecommit/repositories/&lt;repo-name&gt;</code><br>
+                                GitHub, GitLab and Bitbucket links are not accepted.</li>
+                            <li><b>Video link (optional):</b> host your video on your own microsite or storage (for example AWS S3), not on Google Drive. Make the file publicly accessible, then paste the full link to the video file, for example <code>https://your-bucket.s3.ap-southeast-1.amazonaws.com/video/demo.mp4</code>. Do not upload the video file into this form.</li>
+                            <li><b>Notes (optional):</b> add anything reviewers should know, such as a test account if your project needs a login. Use a test account only, never your real password.</li>
+                            <li><b>Amazon Bedrock and AgentCore:</b> answer Yes or No for both.</li>
+                            <li><b>Resubmitting:</b> you can submit again with the same email. Only the latest submission is used.</li>
+                        </ol>
+                    </div>
                     <div class="form-group">
                         <label for="team_name">ชื่อทีม / Team Name</label>
                         <input type="text" id="team_name" name="team_name" maxlength="150" placeholder="กรอกชื่อทีม / Enter team name" required>
@@ -116,6 +133,21 @@
                     </div>
 
 
+                    <div class="form-group">
+                        <label for="video_url">ลิงก์วิดีโอ / Video Link <span class="optional-tag">(ไม่บังคับ / Optional)</span></label>
+                        <input type="text" id="video_url" name="video_url" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://your-bucket.s3.ap-southeast-1.amazonaws.com/video/demo.mp4">
+                        <span class="field-hint">วางลิงก์วิดีโอที่โฮสต์บน microsite หรือที่เก็บไฟล์ของทีมเอง เช่น AWS S3 (ไม่ใช้ Google Drive) / Paste the link to a video hosted on your own microsite or storage, e.g. AWS S3 (not Google Drive).</span>
+                        <div class="field-hint">
+                            <strong>How to add your video link</strong>
+                            <ol style="margin:0.35rem 0 0;padding-left:1.25rem;">
+                                <li>Upload your video file to your own microsite hosting or storage, such as AWS S3. Do not use Google Drive.</li>
+                                <li>Make sure the file is publicly accessible, so it opens without signing in.</li>
+                                <li>Copy the full link to the video file, for example https://your-bucket.s3.ap-southeast-1.amazonaws.com/video/demo.mp4, and paste it into the field above.</li>
+                                <li>Open the link in a private (incognito) window to confirm the video plays.</li>
+                            </ol>
+                        </div>
+                        <span class="field-error" id="video_url-error" role="alert"></span>
+                    </div>
                     <div class="form-group">
                         <label for="notes">หมายเหตุ / Notes <span class="optional-tag">(ไม่บังคับ / Optional)</span></label>
                         <textarea id="notes" name="notes" rows="4" maxlength="2000" autocomplete="off" placeholder="เช่น บัญชีทดสอบสำหรับเข้าสู่ระบบ หรือข้อมูลอื่นที่ผู้ตรวจควรทราบ / e.g. a test login, or anything else reviewers should know"></textarea>
