@@ -120,6 +120,15 @@
                         <label for="video_url">ลิงก์วิดีโอ / Video Link <span class="optional-tag">(ไม่บังคับ / Optional)</span></label>
                         <input type="text" id="video_url" name="video_url" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://drive.google.com/file/d/...">
                         <span class="field-hint">วางลิงก์วิดีโอที่อัปโหลดไว้แล้ว เช่น Google Drive (ตั้งค่าการแชร์เป็น "ทุกคนที่มีลิงก์") / Paste the link to your already-uploaded video, e.g. Google Drive (set sharing to "Anyone with the link").</span>
+                        <div class="field-hint">
+                            <strong>How to add your video link</strong>
+                            <ol style="margin:0.35rem 0 0;padding-left:1.25rem;">
+                                <li>Upload your video to Google Drive (YouTube or Loom also work).</li>
+                                <li>In Drive, right-click the file, choose Share, then set General access to "Anyone with the link" with the Viewer role.</li>
+                                <li>Click Copy link and paste it into the field above.</li>
+                                <li>Open the link in a private (incognito) window to confirm it plays without signing in.</li>
+                            </ol>
+                        </div>
                         <span class="field-error" id="video_url-error" role="alert"></span>
                     </div>
                     <div class="form-group">
