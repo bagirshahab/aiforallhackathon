@@ -4,6 +4,21 @@ const SUBMIT_URL = `${API_BASE}/submit-top5`;
 const SEND_OTP_URL = `${API_BASE}/send-otp`;
 const VERIFY_OTP_URL = `${API_BASE}/verify-otp`;
 
+// Deadline penutupan Top 5: 8 Desember 2026, 18:00 waktu Thailand (UTC+7).
+// Setelah waktu ini, halaman dialihkan ke halaman "ditutup". Server juga menolak submission baru.
+const SUBMISSION_DEADLINE = new Date("2026-12-08T18:00:00+07:00");
+function isSubmissionClosed() {
+    return Date.now() >= SUBMISSION_DEADLINE.getTime();
+}
+function goToClosedPage() {
+    window.location.replace("closed.html");
+}
+if (isSubmissionClosed()) {
+    goToClosedPage();
+} else {
+    // Halaman yang sedang terbuka ikut tertutup otomatis saat jam 18:00.
+    setTimeout(goToClosedPage, Math.min(SUBMISSION_DEADLINE.getTime() - Date.now(), 2147483647));
+}
 const SUBMIT_TIMEOUT_MS = 60000;
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
